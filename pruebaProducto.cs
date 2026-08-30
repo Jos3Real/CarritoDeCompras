@@ -1,0 +1,29 @@
+﻿namespace Carrito.logica
+{
+    public class Producto
+    {
+        public int intStock {get; set; }
+        public double dblPrecio {get; set; }
+        public string strNombre {get; set; }
+        public string strCodigo {get; set; }
+
+    //Constructor
+    public Producto(int intStock, double dblPrecio, string strNombre, string strCodigo)
+        {
+            this.intStock = intStock;
+            this.dblPrecio = dblPrecio;
+            this.strNombre = strNombre;
+            this.strCodigo = strCodigo;
+        }
+
+    public bool VerificarStock (int intCantidad)
+        {
+            return intCantidad > 0 && this.intStock >= intCantidad;
+        }
+    
+    public void mostrarProducto()
+        {
+            Console.WriteLine($"{strCodigo} {strNombre}");
+        }
+    }
+}
